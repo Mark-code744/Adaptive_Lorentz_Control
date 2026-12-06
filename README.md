@@ -13,7 +13,7 @@ The model couples Fick's first law (concentration-driven initial velocity) with 
 ## Repository Structure & Figures
 - `Adaptive_Lorentz_Control.py`: Main simulation script.
 - `Fig1_Trajectory_Escape_Comparison.png`: Single-trajectory comparison: pathological trapping (uncontrolled) vs. adaptive Lorentz control.
-- `Fig2_High_Robustness_ArrivalTime.png`: Monte Carlo arrival-time distribution under normal conditions, with statistical comparison against the uncontrolled group.
+- `Fig2_High_Robustness_ArrivalTime.pdf`: Monte Carlo arrival-time distribution under normal conditions, with statistical comparison against the uncontrolled group.
 - `Fig3_Escape_Viscosity_Final.png`: Robustness test under time-varying viscosity (pathological edema). No uncontrolled particles escape; controlled particles retain full success.
 
 ## Dependencies & Installation
