@@ -6,20 +6,20 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-# 全局参数
+# Global network parameters
 N_E = 64
 N_I = 16
 N = N_E + N_I
 
 tau_m = 20*ms
 v_rest = -70*mV
-v_thresh = -52*mV   # 更容易触发放电
+v_thresh = -52*mV   # Spiking threshold
 v_reset = -65*mV
 
 tau_e = 5*ms
 tau_i = 5*ms
 
-# 电导权重
+# Synaptic conductance weights
 g_ee = 0.05 * nS
 g_ei = 0.6 * nS
 g_ie = 1.2 * nS
@@ -30,7 +30,7 @@ E_i = -80*mV
 
 rate_threshold = 15 * Hz
 tau_buffer = 600*ms
-stim_amp = -150 * pA   # 负电流 = 超极化抑制
+stim_amp = -150 * pA   # Negative current = hyperpolarizing inhibitory input
 override_time = 1200*ms
 sim_duration = 2000*ms
 
@@ -68,7 +68,7 @@ def run_simulation(enable_buffer: bool):
     S_ii = Synapses(inh, inh, on_pre='g_i += g_ii')
     S_ii.connect(p=0.3)
 
-    # 更强外部输入，保证能发放
+    # External Poisson feed‑forward input to drive network activity
     poisson_input = PoissonGroup(N_E, rates=150*Hz)
     S_input = Synapses(poisson_input, exc, on_pre='g_e += 2.5*nS')
     S_input.connect(j='i')
@@ -116,7 +116,7 @@ def run_simulation(enable_buffer: bool):
         stim_signal_arr.append(stim_current / pA)
         buffer_arr.append(buffer_current / pA)
 
-    print(f"    spikes count: {len(spike_mon.t)}")
+    print(f"    Total spike count: {len(spike_mon.t)}")
     return (
         np.array(t_arr),
         np.array(rate_arr),
@@ -175,4 +175,4 @@ ax5.legend()
 plt.tight_layout()
 plt.savefig("Fig4_Safe_Intervention_FailSafe.png", dpi=300, bbox_inches="tight")
 plt.close(fig)
-print("✅图片已保存：Fig4_Safe_Intervention_FailSafe.png")
+print("✅ Figure saved: Fig4_Safe_Intervention_FailSafe.png")
