@@ -1,40 +1,28 @@
-# Adaptive Lorentz Control: Escaping Pathological Traps
+# Digital Micro-Brain: Adaptive Lorentz Control & Closed-Loop Neuromodulation
 
 ## Overview
-This repository contains the simulation code and results for the **Adaptive Lorentz Control** algorithm, designed to rescue neurotransmitters from pathological trapping (autaptic deadlocks) using dynamic magnetic fields.
-
-The model couples Fick's first law (concentration-driven initial velocity) with the Lorentz force (orthogonal magnetic vector acceleration) in a Langevin particle dynamics framework. It targets computational neuroscience and neuromodulation research, especially for epilepsy-related pathological conditions.
-
-## Key Results
-- High Efficiency: Achieves a 100% escape success rate with a mean of only 1.0 magnetic pulse per intervention, minimizing off-target effects.
-- Extreme Robustness: Maintains a 100% success rate under severe pathological conditions with time-varying viscosity (simulating cytotoxic edema), where uncontrolled particles become fully trapped (0% success).
-- Statistical Significance: Monte Carlo simulations ($N=200$) under normal conditions yield well-separated arrival-time distributions (KS test, $p < 10^{-117}$).
+This repository contains the simulation code and results for an independent computational neuroscience project. The work progresses from single-neuron chaotic dynamics to micro-scale particle escape (Langevin-Lorentz), then scales up to a macro-scale E/I balanced network (Brian2), and finally implements an event-triggered closed-loop intervention with a Fail-Safe recovery buffer. 
 
 ## Repository Structure & Figures
-- `Adaptive_Lorentz_Control.py`: Main simulation script.
-- `Fig1_Trajectory_Escape_Comparison.png`: Single-trajectory comparison: pathological trapping (uncontrolled) vs. adaptive Lorentz control.
-- `Fig2_High_Robustness_ArrivalTime.pdf`: Monte Carlo arrival-time distribution under normal conditions, with statistical comparison against the uncontrolled group.
-- `Fig3_Escape_Viscosity_Final.png`: Robustness test under time-varying viscosity (pathological edema). No uncontrolled particles escape; controlled particles retain full success.
+
+### 🧠 00. Single Neuron Dynamics (Theoretical Background)
+*   `Fig0_Single_Neuron_Chaos_Dynamics.png`: HR model showing the transition from chaotic to bursting firing under autaptic feedback and electromagnetic intervention.
+
+### 🔬 Experiment 1: Micro-scale Particle Escape (Langevin & Lorentz)
+*   `Exp1_Adaptive_Lorentz_Control.py`: Simulation of neurotransmitter escape using coupled Fick's law and Lorentz force.
+*   `Fig1_Exp1_Trajectory_Escape_Comparison.png`: Trajectory comparison between uncontrolled trapping and adaptive escape.
+*   `Fig2_Exp1_Escape_Viscosity_Final.pdf`: Monte Carlo histogram demonstrating 100% success under time-varying viscosity (edema).
+*   `Fig3_Exp1_Normal_ArrivalTime_Distribution.png`: Normal state Monte Carlo arrival time distribution.
+
+### 🌐 Experiment 2: Macro-scale E/I Balanced Network (Brian2)
+*   `Exp2_EI_Balance_Network.py`: Brian2 simulation of an 80-neuron E/I balanced network with Poisson feedforward input.
+*   `Fig4_Exp2_Raster_Plot.png`: Raster plot showing healthy asynchronous irregular firing (CV of ISI ≈ 1.0).
+
+### 🛡️ Experiment 3: Event-triggered Safe Intervention (Fail-Safe Override)
+*   `Exp3_FailSafe_Override.py`: Closed-loop controller with human override and exponential-decay buffer.
+*   `Fig5_Exp3_Safe_Intervention_FailSafe.png`: Parameter sweep showing state-dependent buffer dynamics across different excitability levels.
 
 ## Dependencies & Installation
-Python 3.8 or newer is recommended. Install dependencies:
+Python 3.8+ is recommended. Install dependencies:
 ```bash
-pip install numpy matplotlib scipy
-```
-
-## How to Run
-```bash
-python Adaptive_Lorentz_Control.py
-```
-The script runs 200 Monte Carlo trials by default. It may take a few minutes and will generate the result figures automatically.
-
-## Citation
-If you use this code or find these results helpful in your research, please cite:
- Fu, W. (2026). Adaptive Lorentz Control: Escaping Pathological Traps via Event-Triggered Magnetic Pulses.
-
-## License
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Author
-Wenkai Fu
-Hubei University of Arts and Science
+pip install numpy<2.0 scipy matplotlib brian2
